@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thử Thách Toán Học - Aspire</title>
+    <style>
+        :root {
+            --primary: #4a90e2; /* Xanh dương */
+            --accent: #8e44ad;  /* Tím */
+            --text: #2d3436;
+            --bg: #ffffff;
+            --light-gray: #fcfcfc;
+        }
+
+        * { box-sizing: border-box; transition: all 0.3s ease; }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 700px;
+            width: 100%;
+        }
+
+        /* Giao diện hình ảnh */
+        .puzzle-card {
+            width: 100%;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            border: 1px solid #f0f0f0;
+        }
+
+        .puzzle-card img {
+            width: 100%;
+            display: block;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary);
+            font-weight: 300;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #95a5a6;
+            margin-bottom: 30px;
+        }
+
+        /* Form nhập liệu */
+        .input-section {
+            background: var(--light-gray);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px dashed var(--accent);
+        }
+
+        .field { margin-bottom: 20px; }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 8px rgba(74, 144, 226, 0.2);
+        }
+
+        /* Nút bấm */
+        .btn-check {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn-check:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(142, 68, 173, 0.3);
+        }
+
+        /* Vùng kết quả */
+        #result-area {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 10px;
+            display: none;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .status-msg {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .explanation {
+            line-height: 1.8;
+            font-size: 0.95rem;
+            color: #444;
+        }
+
+        .highlight { color: var(--primary); font-weight: bold; }
+        .trap { color: #e74c3c; font-weight: bold; }
+
+        /* Icon trang trí */
+        .dot {
+            position: fixed;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dot" style="top: 10%; left: 10%; background: var(--primary);"></div>
+    <div class="dot" style="bottom: 20%; right: 5%; background: var(--accent);"></div>
+
+    <div class="container">
+        <h1>Thử Thách Quan Sát</h1>
+        <p class="subtitle">Hãy nhìn thật kỹ, bẫy ở khắp mọi nơi! 😏</p>
+
+        <div class="puzzle-card">
+            <img src="https://i.imgur.com/rNfV3nQ.png" alt="Math Puzzle">
+        </div>
+
+        <div class="input-section">
+            <div class="field">
+                <label>Kết quả của bạn:</label>
+                <input type="number" id="ansInput" placeholder="Ví dụ: 15">
+            </div>
+            <div class="field">
+                <label>Cách bạn giải bài này:</label>
+                <textarea id="logicInput" rows="3" placeholder="Chia sẻ cách bạn tính ra số đó..."></textarea>
+            </div>
+            <button class="btn-check" onclick="evaluatePuzzle()">Kiểm tra đáp án</button>
+        </div>
+
+        <div id="result-area"></div>
+    </div>
+
+    <script>
+        function evaluatePuzzle() {
+            const userAns = document.getElementById('ansInput').value;
+            const resArea = document.getElementById('result-area');
+            
+            if (!userAns) {
+                alert("Bạn chưa nhập đáp án mà!");
+                return;
+            }
+
+            const isCorrect = (parseInt(userAns) === 24);
+            
+            resArea.style.display = "block";
+            resArea.style.backgroundColor = isCorrect ? "#e8f6ef" : "#fff0f0";
+            resArea.style.borderLeft = isCorrect ? "5px solid #27ae60" : "5px solid #e74c3c";
+
+            let html = "";
+            if (isCorrect) {
+                html = `<span class="status-msg" style="color: #27ae60;">🌟 Tuyệt vời! Bạn đã vượt qua cái bẫy!</span>`;
+            } else {
+                html = `<span class="status-msg" style="color: #e74c3c;">😅 Gần đúng rồi, nhưng bạn dính "bẫy" rồi nhé!</span>`;
+            }
+
+            html += `
+                <div class="explanation">
+                    <p><b>🔍 Hướng dẫn giải chi tiết:</b></p>
+                    <b>Bước 1:</b> 👒 + 👒 + 👒 = 30 → <span class="highlight">1 mũ = 10</span><br>
+                    <b>Bước 2:</b> 👒 + 👦 + 👦 = 24 → 10 + 2👦 = 24 → <span class="highlight">1 bạn nhỏ = 7</span><br>
+                    <b>Bước 3:</b> 👦 + 👟👟 + 👟👟 = 15 → 7 + 2 đôi giày = 15 → <span class="highlight">1 chiếc giày = 2</span> (Lưu ý: hình là đôi giày = 4)<br>
+                    <p class="trap">🔥 Bước 4: Dòng cuối cùng có bẫy!</p>
+                    Công thức: <span class="highlight">Mũ + Bạn nhỏ × 1 Chiếc giày</span><br>
+                    Thay số: <span class="highlight">10 + 7 × 2</span><br>
+                    👉 Phép nhân làm trước: 7 × 2 = 14<br>
+                    👉 Kết quả cuối cùng: 10 + 14 = <span class="highlight" style="font-size: 1.2rem;">24</span>
+                </div>
+            `;
+
+            resArea.innerHTML = html;
+            resArea.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
